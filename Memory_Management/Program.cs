@@ -160,7 +160,18 @@ internal class Program
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
-
+        products["MILK"] = new Product("MILK", "Milk", 12.00m, 30);
+        products["BREAD"] = new Product("BREAD", "Bread", 8.00m, 20);
+        products["EGGS"] = new Product("EGGS", "Eggs", 15.00m, 25);
+        products["CHEESE"] = new Product("CHEESE", "Cheese", 25.00m, 15);
+        products["MEAT"] = new Product("MEAT", "Meat", 60.00m, 10);
+        products["FISH"] = new Product("FISH", "Fish", 40.00m, 12);
+        products["FRUIT"] = new Product("FRUIT", "Fruit", 20.00m, 35);
+        products["VEGETABLES"] = new Product("VEGETABLES", "Vegetables", 18.00m, 28);
+        products["JUICE"] = new Product("JUICE", "Juice", 12.00m, 40);
+        products["WATER"] = new Product("WATER", "Water", 5.00m, 50);
+        products["SODA"] = new Product("SODA", "Soda", 10.00m, 45);
+        products["SNACKS"] = new Product("SNACKS", "Snacks", 15.00m, 30);
     }
 
     static void PrintProducts()
@@ -174,16 +185,24 @@ internal class Program
         // Lagervärde för en produkt:
         // product.Price * product.Stock
 
+        decimal totalStockValue = 0;
+        foreach (var product in products.Values)
+        {
+            Console.WriteLine(product);
+            totalStockValue += product.Price * product.Stock;
+        }
+
+        Console.WriteLine($"Totalt lagervärde: {totalStockValue:C}");
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Man kan snabbt slå upp produkter baserat på deras kod.");
     }
 
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
+
 
         // TODO:
         // Hämta produktens code
@@ -192,7 +211,22 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
+        string productCode = Console.ReadLine()?.ToUpper() ?? string.Empty;
+
+        products.TryGetValue(productCode, out Product? product);
+
+        if (product != null)
+        {
+            Console.WriteLine(product);
+        }
+        else
+        {
+            Console.WriteLine($"Produkten med koden '{productCode}' hittades inte.");
+        }
+
         Console.WriteLine("TODO: Implementera FindProduct.");
+
+
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
