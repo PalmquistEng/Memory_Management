@@ -2,10 +2,23 @@
 
 public class Product
 {
+    int _stock;
+
     public string Code { get; set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+    public int Stock
+    {
+        get => _stock;
+        set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentException("Stock cannot be negative.");
+            }
+            _stock = value;
+        }
+    }
 
     public Product(string code, string name, decimal price, int stock)
     {

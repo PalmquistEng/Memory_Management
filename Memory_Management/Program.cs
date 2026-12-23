@@ -1,6 +1,7 @@
 ﻿using Memory_Management.DemoClasses;
 using Memory_Management.Helpers;
 using Memory_Management.StackAndHeap;
+using System.Collections;
 
 namespace Memory_Management;
 
@@ -213,11 +214,9 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        string productCode = InputHelpers.ReadString("Ange produktkod: ");
-        productCode = productCode.ToUpper();
+        string productCode = InputHelpers.ReadString("Ange produktkod: ").ToUpper();
 
         Product? product = TryGetProduct(productCode, products);
-
         if (product == null)
         {
             Console.WriteLine($"Produkten med kod '{productCode}' hittades inte.");
@@ -246,7 +245,7 @@ internal class Program
         // Lägg till produkten i products-dictionaryn.
         // Lägg till ett loggmeddelande i logMessages.
 
-        string productCode = InputHelpers.ReadString("Ange ny produktkod: ");
+        string productCode = InputHelpers.ReadString("Ange ny produktkod: ").ToUpper();
 
         Product? existingProduct = TryGetProduct(productCode, products);
         if (existingProduct != null)
@@ -287,20 +286,30 @@ internal class Program
         // 
         // Logga ändringen.
 
-        string productCode = InputHelpers.ReadString("Ange produktkoden: ");
+        string productCode = InputHelpers.ReadString("Ange produktkoden: ").ToUpper();
 
         Product? product = TryGetProduct(productCode, products);
-
         if (product == null)
         {
             Console.WriteLine($"Produkten med kod '{productCode}' hittades inte.");
             return;
         }
 
+        int newStock = InputHelpers.ReadInt($"Ange nytt lagersaldo för {product.Name}: ");
 
+        if (newStock < 0)
+        {
+            Console.WriteLine("Lagersaldo kan inte vara negativt.");
+            return;
+        }
 
+        int oldStock = product.Stock;
+        product.Stock = newStock;
 
+        Console.WriteLine($"Lagersaldo för produkten '{product.Name}' med kod '{product.Code}' har ändrats från {oldStock} till {product.Stock}.");
 
+        // Update logMessages
+        logMessages.Add($"Lagersaldo för produkten '{product.Name}' med kod '{product.Code}' har ändrats från {oldStock} till {product.Stock}.");
     }
 
     static decimal GetPriceBad(string code)
@@ -348,9 +357,7 @@ internal class Program
     // Helper method to check if a product exists in the dictionary and return it if it does
     private static Product? TryGetProduct(string productCode, Dictionary<string, Product> products)
     {
-        productCode = productCode.ToUpper();
-
-        bool keyExists = products.TryGetValue(productCode, out Product? product);
+        bool keyExists = products.TryGetValue(productCode.ToUpper(), out Product? product);
 
         if (!keyExists || product == null)
         {
