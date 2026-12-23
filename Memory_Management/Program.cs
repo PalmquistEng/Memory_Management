@@ -157,7 +157,6 @@ internal class Program
         // Exempel på hur du lägger till en produkt i dictionaryn:
         // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
         //
-        // TODO:
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
@@ -180,7 +179,6 @@ internal class Program
     {
         Console.WriteLine("=== Produkter ===");
 
-        // TODO:
         // Loopa igenom dictionaryn products.
         // Skriv ut varje produkt.
         // Räkna även ut totalt lagervärde.
@@ -206,8 +204,6 @@ internal class Program
     {
         // Console.Write("Ange produktkod: ");
 
-
-        // TODO:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
         // Slå upp produkten med TryGetValue
@@ -234,7 +230,6 @@ internal class Program
 
     static void AddProduct()
     {
-        // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
         // Kontrollera om koden redan finns i products — skriv felmeddelande om den gör det.
@@ -276,8 +271,6 @@ internal class Program
 
     static void ChangeStock()
     {
-        // Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
         // Läs in nytt lagersaldo från användaren.
@@ -338,7 +331,6 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
         // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
         // Samma fyra produkter och priser som i GetPriceBad ska finnas.
         // Använd TryGetValue för att slå upp priset.
@@ -386,7 +378,6 @@ internal class Program
     {
         // Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
         
-        // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
         // Lägg kunden i customerQueue med Enqueue.
@@ -415,18 +406,26 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
-        // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
         // Använd Dequeue för att ta bort och hämta den första kunden.
         // Skriv ut vilken kund som blev betjänad.
         // Lägg till ett loggmeddelande i logMessages.
 
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kundkön är tom. Ingen kund att betjäna.");
+            return;
+        }
+
+        Customer servedCustomer = customerQueue.Dequeue();
+        Console.WriteLine($"Kunden '{servedCustomer}' har blivit betjänad.");
+
+        logMessages.Add($"Kunden '{servedCustomer}' har blivit betjänad.");
+
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: principen med Queue är samma som en kundkö, först i kön blir först servad (FIFO), med en Stack är det det sista elementet som lades till som tas bort");
     }
 
     static void PrintCustomerQueue()
