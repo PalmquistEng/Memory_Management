@@ -160,6 +160,7 @@ internal class Program
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
+        products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
         products["MJÖLK"] = new Product("MJÖLK", "Mjölk", 12.00m, 30);
         products["BRÖD"] = new Product("BRÖD", "Bröd", 8.00m, 20);
         products["ÄGG"] = new Product("ÄGG", "Ägg", 15.00m, 25);
@@ -263,6 +264,9 @@ internal class Program
         Product newProduct = new Product(productCode, productName, price, stock);
         products[productCode] = newProduct;
 
+        // Update logMessages
+        logMessages.Add($"Produkten '{productName}' med kod '{productCode}' har lagts till i registret. Pris: {price}, Lagersaldo: {stock}");
+
         Console.WriteLine($"Produkten '{productName}' med pris {price} och lagersaldo {stock} har lagts till i registret.");
         Console.WriteLine();
 
@@ -273,7 +277,7 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
+        // Console.WriteLine("TODO: Implementera ChangeStock.");
         // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
@@ -282,6 +286,9 @@ internal class Program
         // Ändra produktens Stock. Validera även i product
         // 
         // Logga ändringen.
+
+
+
 
     }
 
