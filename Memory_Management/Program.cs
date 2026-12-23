@@ -202,7 +202,7 @@ internal class Program
 
     static void FindProduct()
     {
-        Console.Write("Ange produktkod: ");
+        // Console.Write("Ange produktkod: ");
 
 
         // TODO:
@@ -212,8 +212,8 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        string productCode = Console.ReadLine() ?? string.Empty;
-        productCode = productCode.Trim().ToUpper();
+        string productCode = InputHelpers.ReadString("Ange produktkod: ");
+        productCode = productCode.ToUpper();
 
         bool keyExists = products.TryGetValue(productCode, out Product? product);
 
