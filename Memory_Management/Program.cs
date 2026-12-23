@@ -216,11 +216,11 @@ internal class Program
         string productCode = InputHelpers.ReadString("Ange produktkod: ");
         productCode = productCode.ToUpper();
 
-        bool keyExists = products.TryGetValue(productCode, out Product? product);
+        Product? product = TryGetProduct(productCode, products);
 
-        if (!keyExists || product == null)
+        if (product == null)
         {
-            Console.WriteLine($"Produkten med koden '{productCode}' hittades inte.");
+            Console.WriteLine($"Produkten med kod '{productCode}' hittades inte.");
             return;
         }
 
@@ -247,11 +247,11 @@ internal class Program
         // Lägg till ett loggmeddelande i logMessages.
 
         string productCode = InputHelpers.ReadString("Ange ny produktkod: ");
-        productCode = productCode.ToUpper();
 
-        if (products.ContainsKey(productCode))
+        Product? existingProduct = TryGetProduct(productCode, products);
+        if (existingProduct != null)
         {
-            Console.WriteLine($"Produkten med koden '{productCode}' finns redan.");
+            Console.WriteLine($"Produkten med kod '{productCode}' finns redan i registret.");
             return;
         }
 
@@ -286,6 +286,17 @@ internal class Program
         // Ändra produktens Stock. Validera även i product
         // 
         // Logga ändringen.
+
+        string productCode = InputHelpers.ReadString("Ange produktkoden: ");
+
+        Product? product = TryGetProduct(productCode, products);
+
+        if (product == null)
+        {
+            Console.WriteLine($"Produkten med kod '{productCode}' hittades inte.");
+            return;
+        }
+
 
 
 
@@ -332,6 +343,20 @@ internal class Program
         Console.WriteLine("Svar: TODO - skriv ditt svar här");
 
         return -1;
+    }
+
+    // Helper method to check if a product exists in the dictionary and return it if it does
+    private static Product? TryGetProduct(string productCode, Dictionary<string, Product> products)
+    {
+        productCode = productCode.ToUpper();
+
+        bool keyExists = products.TryGetValue(productCode, out Product? product);
+
+        if (!keyExists || product == null)
+        {
+            return null;
+        }
+        return product;
     }
 
     #endregion
