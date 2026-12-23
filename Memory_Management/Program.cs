@@ -202,8 +202,6 @@ internal class Program
 
     static void FindProduct()
     {
-        // Console.Write("Ange produktkod: ");
-
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
         // Slå upp produkten med TryGetValue
@@ -419,9 +417,9 @@ internal class Program
         }
 
         Customer servedCustomer = customerQueue.Dequeue();
-        Console.WriteLine($"Kunden '{servedCustomer}' har blivit betjänad.");
+        Console.WriteLine($"Kunden '{servedCustomer.Name}' har blivit betjänad.");
 
-        logMessages.Add($"Kunden '{servedCustomer}' har blivit betjänad.");
+        logMessages.Add($"Kunden '{servedCustomer.Name}' har blivit betjänad.");
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
@@ -431,8 +429,6 @@ internal class Program
     static void PrintCustomerQueue()
     {
         Console.WriteLine("=== Kundkö ===");
-
-        // TODO:
         // Om customerQueue är tom, skriv att kön är tom.
         // Annars: loopa igenom customerQueue med en räknare.
         // Skriv ut platsnummer, namn och tidsstämpel för varje kund.
@@ -444,7 +440,18 @@ internal class Program
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
 
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kundkön är tom. Ingen kund att betjäna.");
+            return;
+        }
+
+        int position = 1;
+        foreach (var customer in customerQueue)
+        {
+            Console.WriteLine($"{position}. {customer}");
+            position++;
+        }
     }
 
     #endregion
