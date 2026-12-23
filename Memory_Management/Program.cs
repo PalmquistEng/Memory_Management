@@ -479,11 +479,47 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        // Check if the queue is empty
+        if (customerQueue.Count == 0)
+        {
+            Console.WriteLine("Kundkön är tom. Ingen kund att betjäna.");
+            return;
+        }
+
+        Customer nextCustomer = customerQueue.Peek();
+
+        // Ask for the product code and verify it exists
+        string productCode = InputHelpers.ReadString("Ange en produktkod: ").ToUpper();
+        Product? product = TryGetProduct(productCode, products);
+        if (product == null)
+        {
+            Console.WriteLine($"Det finns ingen produkt med koden {productCode}");
+            return;
+        }
+
+        // Check inventory balance and reduce by 1
+        if (product.Stock == 0)
+        {
+            Console.WriteLine("Produkten är tyvärr slut i lager");
+            return;
+        }
+        product.Stock--;
+
+        // sell the product
+        Sale sale = new Sale(product.Code, product.Name, product.Price, nextCustomer.Name);
+        saleHistory.Push(sale);
+
+        string message = $"Kunden {nextCustomer.Name} har köpt 1 {product.Name} för {product.Price}, lagersaldo after köp är {product.Stock}";
+        Console.WriteLine(message);
+        logMessages.Add(message);
+        Console.WriteLine();
+
+        //Det är rimligt att kunden tas bort från kön när köpet är klart så att nästa kund kan betjänas.
+        customerQueue.Dequeue();
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Om kunden ångrar köpet är det enkelt att ta bort");
     }
 
     static void UndoLastSale()
