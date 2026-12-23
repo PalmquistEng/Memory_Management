@@ -349,9 +349,17 @@ internal class Program
 
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary lösningen är enklare att lägga till nya produkter, snabbare att söka i med stora mängder data samt skapar mindre kod.");
 
-        return -1;
+        Dictionary<string, decimal> priceLookup = new Dictionary<string, decimal>();
+        priceLookup.Add("KAF", 15);
+        priceLookup.Add("TE", 12);
+        priceLookup.Add("BUL", 18);
+        priceLookup.Add("MCK", 35);
+
+        bool productExists = priceLookup.TryGetValue(code.ToUpper(), out decimal price);
+
+        return productExists ? price : -1;
     }
 
     // Helper method to check if a product exists in the dictionary and return it if it does
