@@ -191,6 +191,7 @@ internal class Program
             Console.WriteLine(product);
             totalStockValue += product.Price * product.Stock;
         }
+        Console.WriteLine();
 
         Console.WriteLine($"Totalt lagervärde: {totalStockValue:C}");
 
@@ -211,17 +212,19 @@ internal class Program
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        string productCode = Console.ReadLine()?.ToUpper() ?? string.Empty;
+        string productCode = Console.ReadLine() ?? string.Empty;
+        productCode = productCode.Trim().ToUpper();
 
         bool keyExists = products.TryGetValue(productCode, out Product? product);
 
-        if (!keyExists)
+        if (!keyExists || product == null)
         {
             Console.WriteLine($"Produkten med koden '{productCode}' hittades inte.");
             return;
         }
 
         Console.WriteLine(product);
+        Console.WriteLine();
 
 
         // Fråga:
