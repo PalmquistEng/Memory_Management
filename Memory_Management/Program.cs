@@ -160,17 +160,17 @@ internal class Program
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
-        products["MILK"] = new Product("MILK", "Milk", 12.00m, 30);
-        products["BREAD"] = new Product("BREAD", "Bread", 8.00m, 20);
-        products["EGGS"] = new Product("EGGS", "Eggs", 15.00m, 25);
-        products["CHEESE"] = new Product("CHEESE", "Cheese", 25.00m, 15);
-        products["MEAT"] = new Product("MEAT", "Meat", 60.00m, 10);
-        products["FISH"] = new Product("FISH", "Fish", 40.00m, 12);
-        products["FRUIT"] = new Product("FRUIT", "Fruit", 20.00m, 35);
-        products["VEGETABLES"] = new Product("VEGETABLES", "Vegetables", 18.00m, 28);
+        products["MJÖLK"] = new Product("MJÖLK", "Mjölk", 12.00m, 30);
+        products["BRÖD"] = new Product("BRÖD", "Bröd", 8.00m, 20);
+        products["ÄGG"] = new Product("ÄGG", "Ägg", 15.00m, 25);
+        products["OST"] = new Product("OST", "Ost", 25.00m, 15);
+        products["KÖTT"] = new Product("KÖTT", "Kött", 60.00m, 10);
+        products["FISK"] = new Product("FISK", "Fisk", 40.00m, 12);
+        products["FRUKT"] = new Product("FRUKT", "Frukt", 20.00m, 35);
+        products["GRÖNSAKER"] = new Product("GRÖNSAKER", "Grönsaker", 18.00m, 28);
         products["JUICE"] = new Product("JUICE", "Juice", 12.00m, 40);
-        products["WATER"] = new Product("WATER", "Water", 5.00m, 50);
-        products["SODA"] = new Product("SODA", "Soda", 10.00m, 45);
+        products["VATTEN"] = new Product("VATTEN", "Vatten", 5.00m, 50);
+        products["LÄSK"] = new Product("LÄSK", "Läsk", 10.00m, 45);
         products["SNACKS"] = new Product("SNACKS", "Snacks", 15.00m, 30);
     }
 
@@ -213,24 +213,20 @@ internal class Program
 
         string productCode = Console.ReadLine()?.ToUpper() ?? string.Empty;
 
-        products.TryGetValue(productCode, out Product? product);
+        bool keyExists = products.TryGetValue(productCode, out Product? product);
 
-        if (product != null)
-        {
-            Console.WriteLine(product);
-        }
-        else
+        if (!keyExists)
         {
             Console.WriteLine($"Produkten med koden '{productCode}' hittades inte.");
+            return;
         }
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
-
+        Console.WriteLine(product);
 
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: TryGetValue returnerar en bool som talar om nyckeln finns, vilket gör det möjligt att hantera fallen då nyckeln inte finns.");
     }
 
     static void AddProduct()
