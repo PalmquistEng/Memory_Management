@@ -524,9 +524,6 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
-
-        // TODO:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
         // Om den inte är tom:
         // Använd Pop för att hämta och ta bort senaste försäljningen.
@@ -534,9 +531,27 @@ internal class Program
         // Öka produktens Stock med 1.
         // Logga vad som ångrades i logMessages.
 
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("No sales transactions have been made");
+            return;
+        }
+
+        Sale lastTransaction = saleHistory.Pop();
+
+        string productCode = lastTransaction.ProductCode;
+        Product? product = TryGetProduct(productCode, products) ?? 
+            throw new InvalidOperationException($"Product with code '{productCode}' was expected but not found.");
+        product.Stock++;
+
+        string message = $"Försäljningen av produkten {lastTransaction.ProductName} till {lastTransaction.CustomerName} är hävd, lagersaldo är nu {product.Stock}";
+        logMessages.Add(message);
+        Console.WriteLine(message);
+        Console.WriteLine();
+
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: LIFO (Last In First Out) betyder att det sista elementet som las till är det som tas bort.");
     }
 
     static void ReverseTextLab()
