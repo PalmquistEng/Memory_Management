@@ -555,11 +555,27 @@ internal class Program
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
 
-        // TODO:
         // Läs in en text från användaren.
         // Skriv ut texten bakofram använd en lämplig collektion.
+
+        string text = InputHelpers.ReadString("Skriv en text du vill se bakofram: ");
+
+        // We use a Stack to reverse the text
+        Stack<char> charStack = new Stack<char>();
+
+        foreach(char letter in text)
+        {
+            charStack.Push(letter);
+        }
+
+        string reversedText = string.Empty;
+        while (charStack.Count > 0)
+        {
+            reversedText += charStack.Pop();
+        }
+
+        Console.WriteLine($"Bakofram blir det: {reversedText}");
     }
 
     #endregion
