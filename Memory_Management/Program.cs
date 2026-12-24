@@ -391,9 +391,7 @@ internal class Program
         int queuePosition = customerQueue.Count;
 
         string message = $"Kunden '{newCustomer.Name}' har lagts till i kön på plats nr. {queuePosition}.";
-
         Console.WriteLine(message);
-
         logMessages.Add(message);
         Console.WriteLine();
 
@@ -579,12 +577,22 @@ internal class Program
         // TODO:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
-
-        Console.WriteLine("TODO: Implementera PrintLog.");
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine("Inga loggmeddelanden finns.");
+        }
+        else
+        {
+            foreach(string logMessage in logMessages)
+            {
+                Console.WriteLine(logMessage);
+            }
+        }
+        Console.WriteLine();
 
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: List passar bra för loggmeddelanden för de lagras i den ordningen de skapas.\n En List är dessutom dynamisk, storleken ändras när man lägger till nya meddelanden");
     }
 
     static void ListLab()
