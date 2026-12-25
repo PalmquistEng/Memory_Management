@@ -690,26 +690,34 @@ internal class Program
 
         string[] weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag"];
 
-        // TODO:
         // Skriv ut alla veckodagar med en for-loop.
         // Tips: använd weekdays.Length för att veta hur många element det finns.
+        Console.WriteLine("Veckodagar med for loop:");
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine(weekdays[i]);
+        }
 
-        // TODO:
+        Console.WriteLine();
+
         // Skriv ut alla veckodagar med foreach.
-
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+        Console.WriteLine("Veckodagar med foreach loop:");
+        foreach (string weekday in weekdays)
+        {
+            Console.WriteLine(weekday);
+        }
 
         // Fråga 1:
         // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Array passar bättre när man vet exakt antal element man behöver ha i arryen och inte behöver ändra den dynamiskt.");
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: Man får ett fel, IndexOutOfRangeException kastas och programmet krashar");
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: För att en korrekt sammanahängande storlek på minne ska allokeras för arrayen. Storleken kan inte ändras efteråt");
     }
 
     #endregion
