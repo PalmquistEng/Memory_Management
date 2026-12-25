@@ -590,7 +590,6 @@ internal class Program
     {
         Console.WriteLine("=== Logg ===");
 
-        // TODO:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
         if (logMessages.Count == 0)
@@ -637,25 +636,39 @@ internal class Program
         shoppingList.Remove("Smör");
         PrintListInfo(shoppingList, "Efter Remove");
 
-        // TODO:
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
 
+        int numberProductsAdded = 0;
+        foreach (Product product in products.Values)
+        {
+            if (!shoppingList.Exists(productName => productName == product.Name))
+            {
+                shoppingList.Add(product.Name);
+                numberProductsAdded++;
+                PrintListInfo(shoppingList, $"Efter {product.Name}");
+            }
+            
+            if (numberProductsAdded == 5)
+                break;
+        }
+        Console.WriteLine();
+
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Count är antalet element i Listan");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: Totala antal element som listan kan innehålla vid någon tidpunkt innan den behöver allokera mer minne");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: Av prestandaskäl, varje gång Capacity ändras skapas en ny array dit befintliga element kopieras till");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: Nej inte automatiskt");
     }
 
     static void PrintListInfo(List<string> list, string message)
