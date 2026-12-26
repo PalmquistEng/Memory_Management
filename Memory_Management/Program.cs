@@ -2,6 +2,8 @@
 using Memory_Management.Helpers;
 using Memory_Management.StackAndHeap;
 using System.Collections;
+using System.Diagnostics.Tracing;
+using System.Linq.Expressions;
 
 namespace Memory_Management;
 
@@ -735,7 +737,6 @@ internal class Program
         Console.WriteLine("Skriv en mening:");
         string text = ReadLine;
 
-        //ToDo: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
 
         Console.WriteLine("Resultat:");
@@ -747,14 +748,13 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Vi kan använda varje ord som en unik nyckel och värde som antal ord vi hittar i texten");
     }
 
     static Dictionary<string, int> CountWords(string text)
     {
         Dictionary<string, int> wordCounts = new Dictionary<string, int>();
 
-        // TODO:
         // Dela upp text i ord med string.Split.
         // Separera på: mellanslag (ett eller flera), punkt, !, ?, :, ;
         // Tips: string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },
@@ -765,9 +765,26 @@ internal class Program
         // Om ordet redan finns i wordCounts → öka värdet med 1.
         // Annars → lägg till ordet med värdet 1.
 
+        char[] delimiters = [' ', '.', ',' , '!', '?', ':', ';'];
+        StringSplitOptions option = StringSplitOptions.RemoveEmptyEntries;
+        string[] words = text.Split(delimiters, option);
+
+        foreach (string word in words)
+        {
+            string wordLowerCase = word.ToLower();
+            if (wordCounts.TryGetValue(wordLowerCase, out int wordCount))
+            {
+                wordCounts[wordLowerCase] = wordCount + 1;
+            }
+            else 
+            {
+                wordCounts.Add(wordLowerCase, 1);
+            }
+        }
+
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: nyckeln är ordet med små bokstäver och värdet är antal ord");
 
         return wordCounts;
     }
